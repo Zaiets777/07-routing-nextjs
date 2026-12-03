@@ -4,7 +4,7 @@
   QueryClient,
 } from "@tanstack/react-query";
 import { fetchNoteById } from "@/lib/api";
-import NotePreview from "@/components/NotePreview/NotePreview";
+import NotePreviewClient from "./NotePreview.client";
 
 interface InterceptedNoteModalPageProps {
   params: Promise<{ id: string }>;
@@ -23,7 +23,7 @@ export default async function InterceptedNoteModalPage({
 
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
-      <NotePreview />
+      <NotePreviewClient />
     </HydrationBoundary>
   );
 }
